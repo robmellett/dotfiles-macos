@@ -1,6 +1,11 @@
 # Place a copy of this config to ~/.aerospace.toml
 # After that, you can edit ~/.aerospace.toml to your liking
 
+# Config version for compatibility and deprecations
+# See: https://nikitabobko.github.io/AeroSpace/guide#config-version
+# Fallback value (if you omit the key): config-version = 1
+config-version = 2
+
 # You can use it to add commands that run after AeroSpace startup.
 # Available commands : https://nikitabobko.github.io/AeroSpace/commands
 after-startup-command = []
@@ -36,6 +41,14 @@ on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
 # Useful if you don't use this macOS feature, but accidentally hit cmd-h or cmd-alt-h key
 # Also see: https://nikitabobko.github.io/AeroSpace/goodies#disable-hide-app
 automatically-unhide-macos-hidden-apps = false
+
+# List of workspaces that should stay alive even when they contain no windows,
+# even when they are invisible.
+# This config option is only available since 'config-version = 2'
+# Under 'config-version = 1' this list was inferred from the keybindings below,
+# which resolved to 1-10 — set explicitly here to keep the same behaviour.
+# Fallback value (if you omit the key): persistent-workspaces = []
+persistent-workspaces = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]
 
 # Possible values: (qwerty|dvorak|colemak)
 # See https://nikitabobko.github.io/AeroSpace/guide#key-mapping
@@ -90,6 +103,8 @@ automatically-unhide-macos-hidden-apps = false
     #     activate
     # end tell'
     # '''
+
+
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#layout
     alt-slash = 'layout tiles horizontal vertical'
@@ -164,7 +179,7 @@ automatically-unhide-macos-hidden-apps = false
     4 = 'main'
     5 = 'main'
     6 = 'main'
-    7 = 'secondary'
+    7 = 'main'
     8 = 'secondary'
     9 = 'secondary'
     10 = 'secondary'
@@ -200,11 +215,11 @@ if.app-id = 'dev.zed.Zed'
 run = "move-node-to-workspace 2"
 
 [[on-window-detected]]
-if.app-id = 'com.microsoft.VSCode'
+if.app-id = 'com.jetbrains.PhpStorm'
 run = "move-node-to-workspace 2"
 
 [[on-window-detected]]
-if.app-id = 'com.jetbrains.PhpStorm'
+if.app-id = 'com.microsoft.VSCode'
 run = "move-node-to-workspace 2"
 
 [[on-window-detected]]
@@ -227,32 +242,32 @@ run = "move-node-to-workspace 4"
 
 [[on-window-detected]]
 if.app-id = 'de.beyondco.tinkerwell'
-run = "move-node-to-workspace 5"
+run = "move-node-to-workspace 4"
 
 [[on-window-detected]]
 if.app-id = 'com.insomnia.app'
+run = "move-node-to-workspace 4"
+
+[[on-window-detected]]
+if.app-id = 'com.anthropic.claudefordesktop'
 run = "move-node-to-workspace 5"
 
 [[on-window-detected]]
 if.app-id = 'md.obsidian'
-run = "move-node-to-workspace 5"
-
-[[on-window-detected]]
-if.app-id = 'com.axosoft.gitkraken'
 run = "move-node-to-workspace 6"
 
 [[on-window-detected]]
-if.app-id = 'com.tinyspeck.slackmacgap'
+if.app-id = 'com.axosoft.gitkraken'
 run = "move-node-to-workspace 7"
+
+[[on-window-detected]]
+if.app-id = 'com.tinyspeck.slackmacgap'
+run = "move-node-to-workspace 8"
 
 [[on-window-detected]]
 if.app-id = 'com.hnc.Discord'
-run = "move-node-to-workspace 7"
+run = "move-node-to-workspace 8"
 
 [[on-window-detected]]
 if.app-id = 'com.google.Chrome'
-run = "move-node-to-workspace 8"
-
-# [[on-window-detected]]
-# if.app-id = 'com.brave.Browser'
-# run = "move-node-to-workspace 10"
+run = "move-node-to-workspace 1"
