@@ -81,11 +81,43 @@ defaults import com.apple.symbolichotkeys ~/.config/aerospace/symbolichotkeys-ba
 These are app-level, not system-level, so AeroSpace's global grab wins and takes
 the keys *from* the app. Not addressed here:
 
-- `ctrl-h/j/k/l` — shadows readline backspace / kill-line / clear-screen in
-  Ghostty and Warp
-- `ctrl-tab` — shadows tab cycling in Brave and Chrome
+- `ctrl-j` / `ctrl-l` / `ctrl-f` / `ctrl-t` — shadow readline newline /
+  clear-screen / forward-char / fzf file search in Ghostty and Warp
+- `ctrl-tab` / `ctrl-shift-tab` — shadow tab cycling in Brave and Chrome
 
 Fix if they become annoying: move those specific bindings to `ctrl-shift`.
+
+## Keybindings match Omarchy
+
+The `[mode.main.binding]` section mirrors the Omarchy (Hyprland) defaults from
+[robmellett/dotfiles](https://github.com/robmellett/dotfiles), translating
+modifiers as `SUPER → ctrl`, `CTRL → cmd`, `ALT → alt`, `SHIFT → shift`.
+
+| Action | Omarchy | AeroSpace |
+|---|---|---|
+| Terminal (Ghostty) | `SUPER + RETURN` | `ctrl-enter` |
+| Browser (Brave) | `SUPER + SHIFT + RETURN` | `ctrl-shift-enter` |
+| Full screen | `SUPER + F` | `ctrl-f` |
+| Toggle floating/tiling | `SUPER + T` | `ctrl-t` |
+| Toggle split | `SUPER + J` | `ctrl-j` |
+| Cycle layout (tiles/accordion) | `SUPER + L` | `ctrl-l` |
+| Focus window | `SUPER + arrows` | `ctrl-arrows` |
+| Next/previous window | `ALT + TAB` / `ALT + SHIFT + TAB` | `alt-tab` / `alt-shift-tab` |
+| Swap window | `SUPER + SHIFT + arrows` | `ctrl-shift-arrows` |
+| Resize width / height | `SUPER + MINUS/EQUAL` / `+ SHIFT` | `ctrl-minus/equal` / `ctrl-shift-minus/equal` |
+| Resize a little / a lot | add `ALT` / `CTRL` | add `alt` / `cmd` |
+| Switch to workspace | `SUPER + 1-0` | `ctrl-1-0` |
+| Move window to workspace | `SUPER + SHIFT + 1-0` | `ctrl-shift-1-0` |
+| Move window silently | `SUPER + SHIFT + ALT + 1-0` | `ctrl-alt-shift-1-0` |
+| Next/previous workspace | `SUPER + TAB` / `SUPER + SHIFT + TAB` | `ctrl-tab` / `ctrl-shift-tab` |
+| Former workspace | `SUPER + CTRL + TAB` | `ctrl-cmd-tab` |
+| Move window to monitor | `SUPER + SHIFT + CTRL + arrows` | `ctrl-cmd-shift-arrows` |
+| Focus next/previous monitor | `CTRL + ALT + TAB` / `+ SHIFT` | `cmd-alt-tab` / `cmd-alt-shift-tab` |
+
+Left to macOS: close (`cmd-w` / `cmd-q`), minimize (`cmd-m`), clipboard, and
+screenshots. Not ported: move workspace to monitor (AeroSpace refuses for
+force-assigned workspaces, which is all of 1–10), scratchpad, window groups and
+the Omarchy menus.
 ```
 
 Two things worth knowing before you open it:
