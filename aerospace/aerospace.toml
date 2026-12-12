@@ -1,6 +1,11 @@
 # Place a copy of this config to ~/.aerospace.toml
 # After that, you can edit ~/.aerospace.toml to your liking
 
+# Config version for compatibility and deprecations
+# See: https://nikitabobko.github.io/AeroSpace/guide#config-version
+# Fallback value (if you omit the key): config-version = 1
+config-version = 2
+
 # You can use it to add commands that run after AeroSpace startup.
 # Available commands : https://nikitabobko.github.io/AeroSpace/commands
 after-startup-command = []
@@ -36,6 +41,14 @@ on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
 # Useful if you don't use this macOS feature, but accidentally hit cmd-h or cmd-alt-h key
 # Also see: https://nikitabobko.github.io/AeroSpace/goodies#disable-hide-app
 automatically-unhide-macos-hidden-apps = false
+
+# List of workspaces that should stay alive even when they contain no windows,
+# even when they are invisible.
+# This config option is only available since 'config-version = 2'
+# Under 'config-version = 1' this list was inferred from the keybindings below,
+# which resolved to 1-10 — set explicitly here to keep the same behaviour.
+# Fallback value (if you omit the key): persistent-workspaces = []
+persistent-workspaces = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]
 
 # Possible values: (qwerty|dvorak|colemak)
 # See https://nikitabobko.github.io/AeroSpace/guide#key-mapping
@@ -81,81 +94,131 @@ automatically-unhide-macos-hidden-apps = false
 
     # All possible commands: https://nikitabobko.github.io/AeroSpace/commands
 
+    # Bindings mirror the Omarchy (Hyprland) defaults in robmellett/dotfiles.
+    # Modifier translation from Omarchy to macOS:
+    #   SUPER -> ctrl    CTRL -> cmd    ALT -> alt    SHIFT -> shift
+    # e.g. Omarchy SUPER + SHIFT + CTRL + LEFT becomes ctrl-cmd-shift-left here.
+    # Bindings macOS already covers natively (close with cmd-w/cmd-q, minimize
+    # with cmd-m, copy/paste, screenshots) are left to macOS.
+
+    # Apps
+    # Omarchy: SUPER + RETURN (terminal), SUPER + SHIFT + RETURN (browser)
     # See: https://nikitabobko.github.io/AeroSpace/commands#exec-and-forget
-    # You can uncomment the following lines to open up terminal with alt + enter shortcut
-    # (like in i3)
-    # alt-enter = '''exec-and-forget osascript -e '
-    # tell application "Terminal"
-    #     do script
-    #     activate
-    # end tell'
-    # '''
+    ctrl-enter = 'exec-and-forget open -na Ghostty'
+    ctrl-shift-enter = 'exec-and-forget open -na "Brave Browser" --args --new-window'
 
+    # Window state
+    # Omarchy: SUPER + F (full screen), SUPER + T (toggle floating/tiling),
+    #          SUPER + J (toggle split), SUPER + L (cycle workspace layout)
+    # See: https://nikitabobko.github.io/AeroSpace/commands#fullscreen
     # See: https://nikitabobko.github.io/AeroSpace/commands#layout
-    alt-slash = 'layout tiles horizontal vertical'
-    alt-comma = 'layout accordion horizontal vertical'
+    ctrl-f = 'fullscreen'
+    ctrl-t = 'layout floating tiling'
+    ctrl-j = 'layout horizontal vertical'
+    ctrl-l = 'layout tiles accordion'
 
+    # Focus
+    # Omarchy: SUPER + arrows (focus), ALT + TAB / ALT + SHIFT + TAB (cycle windows)
     # See: https://nikitabobko.github.io/AeroSpace/commands#focus
-    alt-h = 'focus left'
-    alt-j = 'focus down'
-    alt-k = 'focus up'
-    alt-l = 'focus right'
+    ctrl-left = 'focus left'
+    ctrl-down = 'focus down'
+    ctrl-up = 'focus up'
+    ctrl-right = 'focus right'
 
-    alt-left = 'focus left'
-    alt-down = 'focus down'
-    alt-up = 'focus up'
-    alt-right = 'focus right'
+    alt-tab = 'focus --boundaries-action wrap-around-the-workspace dfs-next'
+    alt-shift-tab = 'focus --boundaries-action wrap-around-the-workspace dfs-prev'
 
+    # Move / swap
+    # Omarchy: SUPER + SHIFT + arrows (swap window)
     # See: https://nikitabobko.github.io/AeroSpace/commands#move
-    alt-shift-h = 'move left'
-    alt-shift-j = 'move down'
-    alt-shift-k = 'move up'
-    alt-shift-l = 'move right'
+    ctrl-shift-left = 'move left'
+    ctrl-shift-down = 'move down'
+    ctrl-shift-up = 'move up'
+    ctrl-shift-right = 'move right'
 
-    alt-shift-left = 'move left'
-    alt-shift-down = 'move down'
-    alt-shift-up = 'move up'
-    alt-shift-right = 'move right'
-
-
+    # Resize (100 by default, 25 with alt, 300 with cmd)
+    # Omarchy: SUPER + MINUS / EQUAL (width), SUPER + SHIFT + MINUS / EQUAL (height),
+    #          add ALT for a little, CTRL for a lot
     # See: https://nikitabobko.github.io/AeroSpace/commands#resize
-    alt-minus = 'resize smart -50'
-    alt-equal = 'resize smart +50'
+    ctrl-minus = 'resize width -100'
+    ctrl-equal = 'resize width +100'
+    ctrl-shift-minus = 'resize height -100'
+    ctrl-shift-equal = 'resize height +100'
 
+    ctrl-alt-minus = 'resize width -25'
+    ctrl-alt-equal = 'resize width +25'
+    ctrl-alt-shift-minus = 'resize height -25'
+    ctrl-alt-shift-equal = 'resize height +25'
+
+    ctrl-cmd-minus = 'resize width -300'
+    ctrl-cmd-equal = 'resize width +300'
+    ctrl-cmd-shift-minus = 'resize height -300'
+    ctrl-cmd-shift-equal = 'resize height +300'
+
+    # Workspaces
+    # Omarchy: SUPER + 1-0 (switch to workspace)
     # See: https://nikitabobko.github.io/AeroSpace/commands#workspace
-    alt-1 = 'workspace 1'
-    alt-2 = 'workspace 2'
-    alt-3 = 'workspace 3'
-    alt-4 = 'workspace 4'
-    alt-5 = 'workspace 5'
-    alt-6 = 'workspace 6'
-    alt-7 = 'workspace 7'
-    alt-8 = 'workspace 8'
-    alt-9 = 'workspace 9'
-    alt-0 = 'workspace 10'
+    ctrl-1 = 'workspace 1'
+    ctrl-2 = 'workspace 2'
+    ctrl-3 = 'workspace 3'
+    ctrl-4 = 'workspace 4'
+    ctrl-5 = 'workspace 5'
+    ctrl-6 = 'workspace 6'
+    ctrl-7 = 'workspace 7'
+    ctrl-8 = 'workspace 8'
+    ctrl-9 = 'workspace 9'
+    ctrl-0 = 'workspace 10'
 
+    # Omarchy: SUPER + SHIFT + 1-0 (move window to workspace and follow it)
     # See: https://nikitabobko.github.io/AeroSpace/commands#move-node-to-workspace
-    # the array syntax allows to chain multiple commands'
-    # in this case it will move the focused window to workspace N and switch to workspace N.
-    alt-shift-1 = ['move-node-to-workspace 1', 'workspace 1']
-    alt-shift-2 = ['move-node-to-workspace 2', 'workspace 2']
-    alt-shift-3 = ['move-node-to-workspace 3', 'workspace 3']
-    alt-shift-4 = ['move-node-to-workspace 4', 'workspace 4']
-    alt-shift-5 = ['move-node-to-workspace 5', 'workspace 5']
-    alt-shift-6 = ['move-node-to-workspace 6', 'workspace 6']
-    alt-shift-7 = ['move-node-to-workspace 7', 'workspace 7']
-    alt-shift-8 = ['move-node-to-workspace 8', 'workspace 8']
-    alt-shift-9 = ['move-node-to-workspace 9', 'workspace 9']
-    alt-shift-0 = ['move-node-to-workspace 10', 'workspace 10']
+    ctrl-shift-1 = 'move-node-to-workspace --focus-follows-window 1'
+    ctrl-shift-2 = 'move-node-to-workspace --focus-follows-window 2'
+    ctrl-shift-3 = 'move-node-to-workspace --focus-follows-window 3'
+    ctrl-shift-4 = 'move-node-to-workspace --focus-follows-window 4'
+    ctrl-shift-5 = 'move-node-to-workspace --focus-follows-window 5'
+    ctrl-shift-6 = 'move-node-to-workspace --focus-follows-window 6'
+    ctrl-shift-7 = 'move-node-to-workspace --focus-follows-window 7'
+    ctrl-shift-8 = 'move-node-to-workspace --focus-follows-window 8'
+    ctrl-shift-9 = 'move-node-to-workspace --focus-follows-window 9'
+    ctrl-shift-0 = 'move-node-to-workspace --focus-follows-window 10'
 
+    # Omarchy: SUPER + SHIFT + ALT + 1-0 (move window to workspace silently)
+    ctrl-alt-shift-1 = 'move-node-to-workspace 1'
+    ctrl-alt-shift-2 = 'move-node-to-workspace 2'
+    ctrl-alt-shift-3 = 'move-node-to-workspace 3'
+    ctrl-alt-shift-4 = 'move-node-to-workspace 4'
+    ctrl-alt-shift-5 = 'move-node-to-workspace 5'
+    ctrl-alt-shift-6 = 'move-node-to-workspace 6'
+    ctrl-alt-shift-7 = 'move-node-to-workspace 7'
+    ctrl-alt-shift-8 = 'move-node-to-workspace 8'
+    ctrl-alt-shift-9 = 'move-node-to-workspace 9'
+    ctrl-alt-shift-0 = 'move-node-to-workspace 10'
+
+    # Omarchy: SUPER + TAB (next), SUPER + SHIFT + TAB (previous),
+    #          SUPER + CTRL + TAB (former workspace)
     # See: https://nikitabobko.github.io/AeroSpace/commands#workspace-back-and-forth
-    alt-tab = 'workspace-back-and-forth'
+    ctrl-tab = 'workspace --wrap-around next'
+    ctrl-shift-tab = 'workspace --wrap-around prev'
+    ctrl-cmd-tab = 'workspace-back-and-forth'
 
-    # See: https://nikitabobko.github.io/AeroSpace/commands#move-workspace-to-monitor
-    alt-shift-tab = 'move-workspace-to-monitor --wrap-around next'
+    # Monitors
+    # Omarchy: SUPER + SHIFT + CTRL + arrows (move window to monitor),
+    #          CTRL + ALT + TAB / CTRL + ALT + SHIFT + TAB (focus next/previous monitor)
+    # Omarchy's SUPER + SHIFT + ALT + arrows (move workspace to monitor) has no
+    # equivalent: move-workspace-to-monitor fails for workspaces listed in
+    # [workspace-to-monitor-force-assignment], which is all of 1-10.
+    # See: https://nikitabobko.github.io/AeroSpace/commands#move-node-to-monitor
+    # See: https://nikitabobko.github.io/AeroSpace/commands#focus-monitor
+    ctrl-cmd-shift-left = 'move-node-to-monitor --focus-follows-window left'
+    ctrl-cmd-shift-down = 'move-node-to-monitor --focus-follows-window down'
+    ctrl-cmd-shift-up = 'move-node-to-monitor --focus-follows-window up'
+    ctrl-cmd-shift-right = 'move-node-to-monitor --focus-follows-window right'
+
+    cmd-alt-tab = 'focus-monitor --wrap-around next'
+    cmd-alt-shift-tab = 'focus-monitor --wrap-around prev'
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#mode
-    alt-shift-semicolon = 'mode service'
+    ctrl-shift-semicolon = 'mode service'
 
 [workspace-to-monitor-force-assignment]
     1 = 'main'
@@ -164,7 +227,7 @@ automatically-unhide-macos-hidden-apps = false
     4 = 'main'
     5 = 'main'
     6 = 'main'
-    7 = 'secondary'
+    7 = 'main'
     8 = 'secondary'
     9 = 'secondary'
     10 = 'secondary'
@@ -180,10 +243,10 @@ automatically-unhide-macos-hidden-apps = false
     # sticky is not yet supported https://github.com/nikitabobko/AeroSpace/issues/2
     #s = ['layout sticky tiling', 'mode main']
 
-    alt-shift-h = ['join-with left', 'mode main']
-    alt-shift-j = ['join-with down', 'mode main']
-    alt-shift-k = ['join-with up', 'mode main']
-    alt-shift-l = ['join-with right', 'mode main']
+    ctrl-shift-h = ['join-with left', 'mode main']
+    ctrl-shift-j = ['join-with down', 'mode main']
+    ctrl-shift-k = ['join-with up', 'mode main']
+    ctrl-shift-l = ['join-with right', 'mode main']
 
     down = 'volume down'
     up = 'volume up'
@@ -200,11 +263,11 @@ if.app-id = 'dev.zed.Zed'
 run = "move-node-to-workspace 2"
 
 [[on-window-detected]]
-if.app-id = 'com.microsoft.VSCode'
+if.app-id = 'com.jetbrains.PhpStorm'
 run = "move-node-to-workspace 2"
 
 [[on-window-detected]]
-if.app-id = 'com.jetbrains.PhpStorm'
+if.app-id = 'com.microsoft.VSCode'
 run = "move-node-to-workspace 2"
 
 [[on-window-detected]]
@@ -227,32 +290,32 @@ run = "move-node-to-workspace 4"
 
 [[on-window-detected]]
 if.app-id = 'de.beyondco.tinkerwell'
-run = "move-node-to-workspace 5"
+run = "move-node-to-workspace 4"
 
 [[on-window-detected]]
 if.app-id = 'com.insomnia.app'
+run = "move-node-to-workspace 4"
+
+[[on-window-detected]]
+if.app-id = 'com.anthropic.claudefordesktop'
 run = "move-node-to-workspace 5"
 
 [[on-window-detected]]
 if.app-id = 'md.obsidian'
-run = "move-node-to-workspace 5"
-
-[[on-window-detected]]
-if.app-id = 'com.axosoft.gitkraken'
 run = "move-node-to-workspace 6"
 
 [[on-window-detected]]
-if.app-id = 'com.tinyspeck.slackmacgap'
+if.app-id = 'com.axosoft.gitkraken'
 run = "move-node-to-workspace 7"
+
+[[on-window-detected]]
+if.app-id = 'com.tinyspeck.slackmacgap'
+run = "move-node-to-workspace 8"
 
 [[on-window-detected]]
 if.app-id = 'com.hnc.Discord'
-run = "move-node-to-workspace 7"
+run = "move-node-to-workspace 8"
 
 [[on-window-detected]]
 if.app-id = 'com.google.Chrome'
-run = "move-node-to-workspace 8"
-
-# [[on-window-detected]]
-# if.app-id = 'com.brave.Browser'
-# run = "move-node-to-workspace 10"
+run = "move-node-to-workspace 1"
